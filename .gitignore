@@ -1,0 +1,5 @@
+config.php
+*.log
+.env
+vendor/
+Cornerstone_IT_107_private/
