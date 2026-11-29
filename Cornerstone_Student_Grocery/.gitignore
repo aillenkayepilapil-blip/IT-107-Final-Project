@@ -2,4 +2,4 @@ config.php
 *.log
 .env
 vendor/
-Cornerstone_IT_107_private/
+Cornerstone_Student_Membership_Private/
