@@ -1,2 +1,0 @@
-# Safety net in case this folder is inside htdocs: nobody can read it from the browser
-Require all denied
