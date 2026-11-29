@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS cornerstone_it107 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE cornerstone_it107;
+CREATE DATABASE IF NOT EXISTS cornerstone_student_grocery CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE cornerstone_student_grocery;
 
 CREATE TABLE users (
   id_number     CHAR(9) PRIMARY KEY,                 -- xxxx-xxxx (membership ID)
@@ -65,13 +65,14 @@ CREATE TABLE security_flags (                        -- written by scripts/monit
 ) ENGINE=InnoDB;
 
 -- App account. Run ONCE, with your own password (do NOT commit the real one):
- CREATE USER 'cornerstone_app'@'localhost' IDENTIFIED BY 'snakepoint';
- GRANT SELECT, INSERT, UPDATE ON cornerstone_it107.users            TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT, UPDATE ON cornerstone_it107.otps             TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT         ON cornerstone_it107.security_answers TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT         ON cornerstone_it107.password_history TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT         ON cornerstone_it107.activity_log     TO 'cornerstone_app'@'localhost';  -- append-only
- GRANT SELECT, INSERT         ON cornerstone_it107.security_flags   TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT, UPDATE, DELETE ON cornerstone_it107.lockouts  TO 'cornerstone_app'@'localhost';
- GRANT SELECT, INSERT, UPDATE, DELETE ON cornerstone_it107.ip_blocks TO 'cornerstone_app'@'localhost';
--- FLUSH PRIVILEGES;
+DROP USER IF EXISTS 'cornerstone_app'@'localhost';
+CREATE USER 'cornerstone_app'@'localhost' IDENTIFIED BY 'YourRealPasswordHere';
+GRANT SELECT, INSERT, UPDATE ON cornerstone_student_grocery.users            TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON cornerstone_student_grocery.otps             TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT         ON cornerstone_student_grocery.security_answers TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT         ON cornerstone_student_grocery.password_history TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT         ON cornerstone_student_grocery.activity_log     TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT         ON cornerstone_student_grocery.security_flags   TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON cornerstone_student_grocery.lockouts TO 'cornerstone_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON cornerstone_student_grocery.ip_blocks TO 'cornerstone_app'@'localhost';
+FLUSH PRIVILEGES;
