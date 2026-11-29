@@ -36,14 +36,14 @@ function cfg(string $key)
 {
   static $c = null;
   if ($c === null) {
-    $root = dirname(__DIR__, 2);                                   // .../htdocs/Cornerstone_IT_107
-    foreach ([dirname($root, 2) . '/Cornerstone_IT_107_private/config.php',   // C:\xampp\Cornerstone_IT_107_private
-              dirname($root)    . '/Cornerstone_IT_107_private/config.php'] as $file) {  // htdocs\Cornerstone_IT_107_private
+    $root = dirname(__DIR__, 2);                                   // .../htdocs/CornerstoneStudent_Grocery
+    foreach ([dirname($root, 2) . '/cornerstone_student_grocery/config.php',   // C:\xampp\CornerstoneStudent_Grocery_private
+              dirname($root)    . '/cornerstone_student_grocery_private/config.php'] as $file) {  // htdocs\CornerstoneStudent_Grocery_private
       if (is_file($file)) { $c = require $file; break; }
     }
     if ($c === null) {
       http_response_code(500);
-      echo PHP_SAPI === 'cli' ? "config.php not found in Cornerstone_IT_107_private\n" : 'The server is not configured.';
+      echo PHP_SAPI === 'cli' ? "config.php not found in cornerstone_student_grocery_private\n" : 'The server is not configured.';
       exit(1);
     }
   }
