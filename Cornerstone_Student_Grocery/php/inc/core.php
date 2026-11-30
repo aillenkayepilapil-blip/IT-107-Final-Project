@@ -37,7 +37,7 @@ function cfg(string $key)
   static $c = null;
   if ($c === null) {
     $root = dirname(__DIR__, 2);                                   // .../htdocs/CornerstoneStudent_Grocery
-    foreach ([dirname($root, 2) . '/cornerstone_student_grocery/config.php',   // C:\xampp\CornerstoneStudent_Grocery_private
+    foreach ([dirname($root, 2) . '/cornerstone_student_grocery_private/config.php',   // C:\xampp\CornerstoneStudent_Grocery_private
               dirname($root)    . '/cornerstone_student_grocery_private/config.php'] as $file) {  // htdocs\CornerstoneStudent_Grocery_private
       if (is_file($file)) { $c = require $file; break; }
     }

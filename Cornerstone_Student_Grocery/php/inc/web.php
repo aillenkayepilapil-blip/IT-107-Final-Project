@@ -21,7 +21,7 @@ session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, '
 session_start();
 
 $__dir = rtrim(str_replace('\\', '/', dirname((string) $_SERVER['SCRIPT_NAME'])), '/');
-define('BASE_PATH', (string) preg_replace('#/php$#', '', $__dir));        // e.g. /Cornerstone_IT_107
+define('BASE_PATH', (string) preg_replace('#/php$#', '', $__dir));        // e.g. /Cornerstone_Student_Grocery
 
 function go(string $page): void { header('Location: ' . BASE_PATH . '/' . $page); exit; }
 function not_found(): void

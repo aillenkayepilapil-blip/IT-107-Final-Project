@@ -6,18 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cornerstone Student Membership</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/popup.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
   <div class="system-name">Cornerstone Student Membership</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="logo">C</span> Cornerstone</a>
+    <a class="brand" href="index.html">
+      <span class="logo">C</span> Cornerstone
+    </a>
     <nav aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="#register" data-open="register">Register</a>
-      <a href="#login" data-open="login">Log-in</a>
+      <a href="register.php">Register</a>
+      <a href="login.php">Log-in</a>
     </nav>
   </header>
 
@@ -28,112 +30,20 @@
         <h1>Everyday groceries, <em>priced for students.</em></h1>
         <p>Join the Cornerstone student card and save on every trip.</p>
         <div class="actions">
-          <button class="btn" type="button" data-open="register">Join now</button>
-          <button class="btn ghost" type="button" data-open="login">Log-in</button>
+          <a class="btn" href="register.php">Join now</a>
+          <a class="btn ghost" href="login.php">Log-in</a>
         </div>
       </div>
+
       <div class="panel">
         <p class="tagline">Best Deals Right <span>around the Corner!</span></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">© 2026 Your Name. All rights reserved.</footer>
-
-  <!-- Pop-up: Register and Log-in -->
-  <div class="modal" id="modal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="close" type="button" id="close" aria-label="Close">×</button>
-
-      <div class="modal-form">
-        <div class="switch-row">
-          <span class="logo">C</span>
-          <p><span id="switch-text"></span> <button class="link-btn" type="button" id="switch-btn"></button></p>
-        </div>
-
-        <!-- Register view -->
-        <form id="reg-form" novalidate>
-          <h2 id="modal-title">Create your account</h2>
-          <ol class="steps" id="steps">
-            <li data-n="1">Step 1</li>
-            <li data-n="2">Step 2</li>
-            <li data-n="3">Step 3</li>
-          </ol>
-
-          <div id="reg-steps"></div>
-
-          <div id="reg-extra" hidden>
-            <div class="field">
-              <label for="reg-captcha">Type the characters shown<span class="req">*</span></label>
-              <div class="captcha">
-                <span class="captcha-text" id="reg-captcha-text"></span>
-                <button class="btn ghost small" type="button" data-refresh="reg">Refresh</button>
-              </div>
-              <input id="reg-captcha" autocomplete="off">
-              <p class="error" id="reg-captcha-error" role="alert"></p>
-            </div>
-
-            <div class="field check">
-              <label>
-                <input type="checkbox" id="consent">
-                <span>
-                  I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>
-                  and agree to the collection and processing of my personal data (RA 10173).<span class="req">*</span>
-                </span>
-              </label>
-              <p class="error" id="consent-error" role="alert"></p>
-            </div>
-          </div>
-
-          <p class="note" id="reg-done" role="status"></p>
-          <div class="nav-row">
-            <button class="btn ghost" type="button" id="prev" hidden>Back</button>
-            <button class="btn" type="button" id="next">Next step</button>
-            <button class="btn" type="submit" id="submit" hidden>Register</button>
-          </div>
-        </form>
-
-        <!-- Log-in view -->
-        <form id="login-form" novalidate hidden>
-          <h2>Welcome back</h2>
-          <p class="error" id="login-error" role="alert"></p>
-
-          <div class="field">
-            <label for="username">Username<span class="req">*</span></label>
-            <input id="username" autocomplete="username">
-            <p class="error" id="username-error" role="alert"></p>
-          </div>
-
-          <div class="field">
-            <label for="password">Password<span class="req">*</span></label>
-            <input id="password" type="password" autocomplete="current-password">
-            <label class="inline"><input type="checkbox" id="show-pw"> Show Password</label>
-            <p class="error" id="password-error" role="alert"></p>
-          </div>
-
-          <div class="field">
-            <label for="login-captcha">Type the characters shown<span class="req">*</span></label>
-            <div class="captcha">
-              <span class="captcha-text" id="login-captcha-text"></span>
-              <button class="btn ghost small" type="button" data-refresh="login">Refresh</button>
-            </div>
-            <input id="login-captcha" autocomplete="off">
-            <p class="error" id="login-captcha-error" role="alert"></p>
-          </div>
-
-          <p class="countdown" id="countdown" role="status"></p>
-          <button class="btn" type="submit" id="login-btn">Log-in</button>
-          <p class="links"><a id="forgot" href="forgot.php" hidden>Forgot Password? Reset Here</a></p>
-        </form>
-      </div>
-
-      <div class="modal-art">
-        <p class="tagline">Best Deals Right <span>around the Corner!</span></p>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/popup.js"></script>
+  <footer class="site-footer">
+    © 2026 Your Name. All rights reserved.
+  </footer>
 </body>
 
 </html>

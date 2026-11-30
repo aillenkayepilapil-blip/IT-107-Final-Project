@@ -1,13 +1,13 @@
 # Cornerstone Student Membership (IT 107) - setup
 
 Folders (inside C:\xampp\htdocs):
-  Cornerstone_IT_107\            the website
-  Cornerstone_IT_107_private\    secrets (config.php). Best place: C:\xampp\Cornerstone_IT_107_private (outside htdocs).
-                                 The code looks there first, then in htdocs\Cornerstone_IT_107_private.
+  Cornerstone_Student_Grocery\            the website
+  Cornerstone_Student_Grocery_private\    secrets (config.php). Best place: C:\xampp\Cornerstone_Student_Grocery_private (outside htdocs).
+                                 The code looks there first, then in htdocs\Cornerstone_Student_Grocery_private.
 
 1. DATABASE  - phpMyAdmin > SQL tab: paste sql/schema.sql and run. Then run the CREATE USER / GRANT lines at the
                bottom (uncommented, with YOUR password). The app account has no UPDATE/DELETE on activity_log.
-2. CONFIG    - copy config.sample.php to ...\Cornerstone_IT_107_private\config.php and fill in:
+2. CONFIG    - copy config.sample.php to ...\Cornerstone_Student_Grocery_private\config.php and fill in:
                db_pass, enc_key (C:\xampp\php\php.exe -r "echo base64_encode(random_bytes(32));"), smtp_user/pass/from.
                mail_mode 'log' writes emails to mail-outbox.log (testing). Use 'smtp' for the demo.
 3. PHPMAILER - NOT included in XAMPP. Download https://github.com/PHPMailer/PHPMailer (Code > Download ZIP) and copy
@@ -17,7 +17,7 @@ Folders (inside C:\xampp\htdocs):
 5. XAMPP     - Apache + MySQL running. In C:\xampp\php\php.ini make sure extension=gd, extension=mbstring, extension=openssl
                and extension=pdo_mysql are enabled (they are by default). mod_rewrite must be on (default).
 6. TEST DATA - C:\xampp\php\php.exe scripts\seed_test_data.php   (1 admin + 5 users, asks for password; nothing secret in code)
-7. OPEN      - http://localhost/Cornerstone_IT_107/
+7. OPEN      - http://localhost/Cornerstone_Student_Grocery/
 8. MONITOR   - C:\xampp\php\php.exe scripts\monitor.php   (run it, then look at the dashboard "Flags" table)
 
 Notes
