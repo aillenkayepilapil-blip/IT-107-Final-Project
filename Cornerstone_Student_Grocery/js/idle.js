@@ -9,7 +9,7 @@
     clearTimeout(warnTimer); clearTimeout(endTimer); clearInterval(countTimer);
     box.hidden = true;
     endAt = Date.now() + mins * 60000;
-    warnTimer = setTimeout(warn, (mins - 1) * 60000);     // warn one minute before
+    warnTimer = setTimeout(warn, mins * 60000 - 10000);     // warn one minute before
     endTimer = setTimeout(logout, mins * 60000);
   }
   function warn() {
