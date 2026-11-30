@@ -1,4 +1,4 @@
-const KEY = "cornerstone_avatar";
+const KEY = "cornerstone_avatar_" + (document.body.dataset.uid || "guest");
 const input = document.getElementById("avatar-input");
 const msg = document.getElementById("avatar-msg");
 const removeBtn = document.getElementById("avatar-remove");

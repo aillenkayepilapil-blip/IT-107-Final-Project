@@ -97,3 +97,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .benefit-list li { border-left: 0; padding-left: 0; }
   .contact { padding-left: 0; border-left: 0; }
 }
+
+/* Idle warning pop-up + detail lists */
+.idle-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 18px; border: 2px solid var(--gold); box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; max-width: 90vw; }
+.idle-box h2 { margin-bottom: .5rem; }
+.idle-box .btn { margin-top: 1rem; }
+.card-title { font-size: 1.2rem; }
+.detail-list { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; }
+.detail-list dt { font-weight: 600; }
+.detail-list dd { overflow-wrap: anywhere; }
