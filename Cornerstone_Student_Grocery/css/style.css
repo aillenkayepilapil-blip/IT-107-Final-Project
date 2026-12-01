@@ -338,20 +338,6 @@ main {
 
 /* LEFT SIDE CONTENT */
 
-.hero-copy {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    padding: clamp(1.5rem, 4vw, 3.3rem);
-
-    color: #fff;
-    background: transparent;
-}
-
 /* MEMBERSHIP LABEL */
 
 .membership-kicker {
@@ -477,35 +463,6 @@ main {
 
 /* RIGHT SIDE: STUDENT IMAGE */
 
-.hero-art {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 0;
-    min-height: 430px;
-    padding: 1rem 1rem 1rem 0;
-
-    background: transparent;
-}
-
-.hero-foreground {
-    display: block;
-
-    width: 100%;
-    max-width: 510px;
-    height: 78%;
-
-    object-fit: cover;
-    object-position: center 28%;
-
-    background: #fff;
-
-    box-shadow: 0 12px 28px rgba(0,0,0,.25);
-}
 
 /* TABLET */
 
@@ -518,10 +475,6 @@ main {
         display: none;
     }
 
-    .hero-art {
-        min-height: 300px;
-        padding: 1rem;
-    }
 
     .hero-foreground {
         width: 90%;
@@ -557,10 +510,6 @@ main {
     .benefits-inline {
         display: grid;
         grid-template-columns: 1fr;
-    }
-
-    .hero-art {
-        min-height: 240px;
     }
 
     .hero-foreground {
@@ -746,17 +695,6 @@ main {
     pointer-events: none;
 }
 
-/* MOBILE IMAGE ADJUSTMENTS */
-@media (max-width: 600px) {
-    .hero-art {
-        min-height: 280px;
-    }
-
-    .hero-foreground {
-        width: 95%;
-        height: 95%;
-    }
-}
 
 .placeholder-icon {
     color: var(--teal);
@@ -896,10 +834,6 @@ main {
         grid-template-columns: 1fr;
     }
 
-    .hero-art {
-        min-height: 270px;
-    }
-
     .category-strip {
         grid-template-columns: repeat(3, minmax(0,1fr));
     }
@@ -982,11 +916,6 @@ main {
         font-size: .68rem;
     }
 
-    .hero-art {
-        min-height: 235px;
-        padding: 1rem;
-    }
-
     .category-strip {
         grid-template-columns: repeat(2, minmax(0,1fr));
     }
@@ -1004,4 +933,191 @@ main {
     width: 48px;
     height: 48px;
     object-fit: contain;
+}
+
+
+/* ==========================================
+   CORNERSTONE MEMBERSHIP HERO - NEW VISUAL
+   ========================================== */
+
+.membership-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 55% 45%;
+
+    min-height: 430px;
+    overflow: hidden;
+
+    border: 1px solid #d9b36c;
+    border-radius: 25px;
+
+    /* Grocery-store background fills the WHOLE box */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13, 17, 17, .96) 0%,
+            rgba(13, 25, 24, .91) 42%,
+            rgba(13, 35, 33, .40) 100%
+        ),
+        url("../images/grocery blurred bg.jpg") center / cover no-repeat;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+/* LEFT CONTENT */
+.hero-copy {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    color: #fff;
+    background: transparent;
+}
+
+/* DIAGONAL BURGUNDY DIVIDER */
+.membership-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+
+    top: -35%;
+    bottom: -35%;
+    left: 58%;
+
+    width: 105px;
+
+    transform: rotate(24deg);
+
+    border-left: 3px solid #d9b36c;
+    border-right: 3px solid #d9b36c;
+
+    background: linear-gradient(
+        90deg,
+        #641323,
+        #a51f32,
+        #641323
+    );
+
+    pointer-events: none;
+}
+
+/* STUDENT IMAGE ON THE RIGHT */
+.hero-art {
+    position: absolute;
+    z-index: 2;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 47%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+.hero-foreground {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    /* Temporarily blends the white JPG background */
+
+}
+
+/* TEXT DETAILS */
+.membership-kicker {
+    color: #f1c879;
+    border-color: #d9b36c;
+}
+
+.membership-hero h1 {
+    color: #fff;
+}
+
+.membership-hero h1 em {
+    color: #d83b4b;
+}
+
+.hero-intro {
+    color: #eee9e1;
+}
+
+.benefits-inline b {
+    color: #fff;
+}
+
+.benefits-inline small {
+    color: #d0ccc4;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .membership-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .membership-hero::after {
+        display: none;
+    }
+
+    .hero-copy {
+        padding: 2rem;
+    }
+
+    .hero-art {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        background: transparent;
+    }
+
+    .hero-foreground {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 600px) {
+    .membership-hero {
+        border-radius: 17px;
+    }
+
+    .hero-copy {
+        padding: 1.4rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .benefits-inline {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        height: 250px;
+    }
 }

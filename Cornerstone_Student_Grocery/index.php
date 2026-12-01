@@ -9,83 +9,84 @@ $u = current_user();
 <section class="home-page">
 
     <!-- STUDENT MEMBERSHIP HERO -->
-    <section class="membership-hero" aria-labelledby="membership-title">
 
-        <div class="hero-copy">
+<section class="membership-hero" aria-labelledby="membership-title">
 
-            <span class="membership-kicker">
-                <span aria-hidden="true">✦</span>
-                Student Membership
-            </span>
+    <div class="hero-copy">
 
-            <h1 id="membership-title">
-                Everyday groceries,
-                <em>priced for students.</em>
-            </h1>
+        <span class="membership-kicker">
+            <span aria-hidden="true">✦</span>
+            Student Membership
+        </span>
 
-            <p class="hero-intro">
-                Join the Cornerstone student card and save on every trip.
-            </p>
+        <h1 id="membership-title">
+            Everyday groceries,
+            <em>priced for students.</em>
+        </h1>
 
-            <div class="hero-actions">
+        <p class="hero-intro">
+            Join the Cornerstone student card and save on every trip.
+        </p>
 
-                <?php if ($u): ?>
-                    <a class="btn hero-join" href="account">
-                        My account <span aria-hidden="true">›</span>
-                    </a>
-                <?php else: ?>
-                    <a class="btn hero-join" href="register">
-                        Join now <span aria-hidden="true">›</span>
-                    </a>
-                <?php endif; ?>
+        <div class="hero-actions">
 
-                <a class="btn hero-benefits" href="#membership-benefits">
-                    See Membership Benefits
-                    <span aria-hidden="true">›</span>
+            <?php if ($u): ?>
+                <a class="btn hero-join" href="account">
+                    My account <span aria-hidden="true">›</span>
                 </a>
+            <?php else: ?>
+                <a class="btn hero-join" href="register">
+                    Join now <span aria-hidden="true">›</span>
+                </a>
+            <?php endif; ?>
 
+            <a class="btn hero-benefits" href="#membership-benefits">
+                See Membership Benefits
+                <span aria-hidden="true">›</span>
+            </a>
+
+        </div>
+
+        <div class="benefits-inline" id="membership-benefits">
+
+            <div>
+                <span class="benefit-symbol">％</span>
+                <span>
+                    <b>Student-friendly prices</b>
+                    <small>More value on everyday buys</small>
+                </span>
             </div>
 
-            <div class="benefits-inline" id="membership-benefits">
+            <div>
+                <span class="benefit-symbol">＋</span>
+                <span>
+                    <b>Everyday essentials</b>
+                    <small>Groceries for daily needs</small>
+                </span>
+            </div>
 
-                <div>
-                    <span class="benefit-symbol">％</span>
-                    <span>
-                        <b>Student-friendly prices</b>
-                        <small>More value on everyday buys</small>
-                    </span>
-                </div>
-
-                <div>
-                    <span class="benefit-symbol">＋</span>
-                    <span>
-                        <b>Everyday essentials</b>
-                        <small>Groceries for daily needs</small>
-                    </span>
-                </div>
-
-                <div>
-                    <span class="benefit-symbol">✓</span>
-                    <span>
-                        <b>Easy membership</b>
-                        <small>Simple student sign-up</small>
-                    </span>
-                </div>
-
+            <div>
+                <span class="benefit-symbol">✓</span>
+                <span>
+                    <b>Easy membership</b>
+                    <small>Simple student sign-up</small>
+                </span>
             </div>
 
         </div>
 
-        <!-- STUDENTS REPLACE THE GROCERY PRODUCTS -->
-        <div class="hero-art">
-            <img
-                src="images/3 college students.jpg"
-                alt="Three college students shopping together"
-                class="hero-foreground"
-            >
-        </div>
+    </div>
 
-    </section>
+    <div class="hero-art">
+        <img
+            src="images/3 college students.jpg"
+            alt="Three college students"
+            class="hero-foreground"
+        >
+    </div>
+
+</section>
+
 
     <!-- GROCERY CATEGORIES -->
     <nav class="category-strip" aria-label="Shop grocery categories">
