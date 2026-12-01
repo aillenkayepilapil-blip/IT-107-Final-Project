@@ -9,7 +9,7 @@ const SYSTEM_NAME = 'Cornerstone Student Membership';
 const SEED = [
   'usernameMin' => 7,  'usernameMax' => 19, 'passwordMin' => 8, 'nameMax' => 28,
   'forgotAfter' => 3,  'lock' => [16, 32, 64],
-  'otpMinutes'  => 5,  'idleMinutes' => 6,  'ipThreshold' => 16,
+  'otpMinutes'  => 5,  'idleMinutes' => 1,  'ipThreshold' => 16,
   'questions'   => [1, 4, 6],               // Auth question A, B, C
 ];
 

@@ -87,27 +87,19 @@ function page_start(
 
 function page_end(array $scripts = [], bool $showFooter = true): void
 {
-    // EXISTING FOOTER PRESERVED
     echo '</main>';
 
-echo '</main>';
-
-if ($showFooter) {
-    echo '<footer class="site-footer">';
-    echo '© 2026 Aillen Kaye D. Pilapil. All rights reserved.';
-    echo '</footer>';
-}
+    if ($showFooter) {
+        echo '<footer class="site-footer">';
+        echo '© 2026 Aillen Kaye D. Pilapil. All rights reserved.';
+        echo '</footer>';
+    }
 
     if (logged_in()) {
-
         echo '<div class="idle-box" id="idle-box" role="alertdialog" aria-labelledby="idle-title" hidden>';
-
         echo '<h2 id="idle-title">Are you still there?</h2>';
-
-        echo '<p>You will be logged out in <b id="idle-left">60</b> seconds because of inactivity.</p>';
-
+        echo '<p>You will be logged out in <b id="idle-left">10</b> seconds because of inactivity.</p>';
         echo '<button type="button" class="btn" id="idle-stay">Stay logged in</button>';
-
         echo '</div>';
     }
 
