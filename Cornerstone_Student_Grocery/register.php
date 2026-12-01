@@ -8,7 +8,6 @@ page_start('Register', 'register');
   <h1>Register</h1>
   <?= csrf_field() ?>
   <p class="error" id="form-error" role="alert"></p>
-  <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 
   <h2>Personal information</h2>
   <div class="grid">
