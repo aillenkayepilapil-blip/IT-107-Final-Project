@@ -9,7 +9,6 @@ $titles = ['register' => 'Verify your account', 'login' => 'Your log-in code', '
 $wait = otp_wait($pre['id'], $pre['purpose']);
 page_start($titles[$pre['purpose']], 'otp');
 $u = null;
-require __DIR__ . '/php/inc/home.php';
 modal_start();
 ?>
 <form class="pop-form" id="otp-form" action="php/otp_verify" method="post" novalidate>

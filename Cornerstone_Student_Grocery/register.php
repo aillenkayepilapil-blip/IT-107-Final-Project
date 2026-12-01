@@ -4,7 +4,6 @@ require __DIR__ . '/php/inc/layout.php';
 if (logged_in()) go('account');
 page_start('Register', 'register');
 $u = null;
-require __DIR__ . '/php/inc/home.php';
 modal_start();
 modal_switch('Already have an account?', 'Sign in', 'login');
 ?>

@@ -54,7 +54,7 @@ $u = current_user();
         <!-- STUDENTS AND GROCERIES IMAGE -->
         <div class="hero-art">
             <img
-                src="images/cornerstone-students-grocery-hero.jpg"
+                src="images/3%20college%20students.jpg"
                 alt="Three students carrying grocery bags"
                 class="hero-foreground"
             >
