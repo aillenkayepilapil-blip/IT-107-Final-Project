@@ -373,3 +373,62 @@ label.inline {
     padding: 1.25rem;
   }
 }
+
+/* ---------- Idle warning pop-up (dims the page behind it) ---------- */
+.idle-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;
+  background: #fff; color: var(--ink); padding: 1.75rem 2.25rem; border-radius: 18px; border: 2px solid var(--amber);
+  box-shadow: 0 0 0 100vmax rgba(30, 30, 32, .55), 0 12px 40px rgba(0, 0, 0, .4); text-align: center; max-width: 90vw; }
+.idle-box h2 { margin-bottom: .5rem; }
+.idle-box b { color: var(--red); font-size: 1.4rem; }
+.idle-box .btn { margin-top: 1rem; }
+
+/* ---------- Security dashboard ---------- */
+main.wide { width: 100%; max-width: 1280px; }
+.hint { color: #5b5b5f; font-size: .85rem; }
+.dash-head { margin-bottom: 1.25rem; }
+.dash-head h1 { font-size: 2rem; line-height: 1.2; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.card-stat { background: #fff; border: 1px solid var(--sage); border-left: 6px solid var(--blush); border-radius: 14px;
+  padding: 1rem 1.25rem; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(30, 30, 32, .06); }
+.card-stat b { font-size: 2rem; line-height: 1.1; }
+.card-stat span { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #5b5b5f; }
+.card-stat:nth-child(2) { border-left-color: var(--amber); }
+.card-stat:nth-child(3) { border-left-color: var(--red); }
+.card-stat:nth-child(4) { border-left-color: var(--sage); }
+
+.panel { background: #fff; border: 1px solid var(--sage); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(30, 30, 32, .06); min-width: 0; }
+.panel h2 { font-size: 1.1rem; margin-bottom: .9rem; padding-bottom: .4rem; border-bottom: 2px solid var(--blush); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.two .panel { margin-bottom: 1.5rem; }
+
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 260px; padding-top: 1.5rem; }
+.bar-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-track { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; }
+.bar { position: relative; width: 100%; min-height: 3px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--amber), var(--blush)); transition: height .4s; }
+.bar.peak { background: linear-gradient(180deg, var(--red), var(--amber)); }
+.bar-n { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .7rem; font-weight: 600; padding-bottom: 2px; }
+.bar-n.zero { opacity: .35; }
+.bar-l { font-size: .62rem; color: #5b5b5f; white-space: nowrap; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; margin-bottom: 1rem; padding: 1rem;
+  background: var(--paper); border: 1px solid var(--sage); border-radius: 12px; }
+.filters label { display: flex; flex-direction: column; gap: .25rem; font-size: .78rem; font-weight: 600; }
+.filters input, .filters select { padding: .5rem .65rem; border: 1.5px solid var(--sage); border-radius: 8px; font: inherit; background: #fff; }
+
+.scroll { overflow-x: auto; border: 1px solid #e3e0d2; border-radius: 12px; }
+.scroll.tall { max-height: 520px; overflow: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.tbl th { position: sticky; top: 0; background: var(--ink); color: #fff; text-align: left; padding: .6rem .8rem; font-weight: 600; white-space: nowrap; }
+.tbl td { padding: .55rem .8rem; border-top: 1px solid #eeeadb; vertical-align: top; overflow-wrap: anywhere; }
+.tbl tbody tr:nth-child(even) { background: #faf9f4; }
+.tbl tbody tr:hover { background: #f3ecdf; }
+
+.pill { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.pill.bad { background: #f6d9d6; color: #7d171d; }
+.pill.warn { background: #f8e3cf; color: #8a4a14; }
+.pill.good { background: #dcebd3; color: #2f5a1f; }
+.pill.mute { background: #ece9dc; color: #555; }
+
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } .bars { gap: 3px; } }
