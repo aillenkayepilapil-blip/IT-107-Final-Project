@@ -129,10 +129,10 @@ function captcha_block(): string
         '</div>';
 }
 // ---- Pop-up helpers ----
-function modal_start(): void
+function modal_start(string $art_side = 'right'): void
 {
     echo '<div class="modal" id="modal">';
-    echo '<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">';
+    echo '<div class="modal-box' . ($art_side === 'left' ? ' art-left' : '') . '" role="dialog" aria-modal="true" aria-labelledby="modal-title">';
     echo '<a class="close" href="index" aria-label="Close">×</a>';
     echo '<div class="modal-form">';
 }
@@ -142,9 +142,14 @@ function modal_switch(string $text, string $label, string $href): void
     echo '<p class="switch-row">' . e($text) . ' <a href="' . e($href) . '">' . e($label) . '</a></p>';
 }
 
-function modal_end(): void
+// $img = a picture for the side panel (path from the site root). Without one, the old tagline panel is shown (OTP page).
+function modal_end(?string $img = null, string $alt = ''): void
 {
     echo '</div>';
-    echo '<aside class="modal-art"><p class="tagline">Best Deals Right <span>around the Corner!</span></p></aside>';
+    if ($img !== null) {
+        echo '<aside class="modal-art has-photo"><img src="' . e($img) . '" alt="' . e($alt) . '"></aside>';
+    } else {
+        echo '<aside class="modal-art"><p class="tagline">Best Deals Right <span>around the Corner!</span></p></aside>';
+    }
     echo '</div></div>';
 }

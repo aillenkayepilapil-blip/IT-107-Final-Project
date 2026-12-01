@@ -7,6 +7,7 @@ function ageOf(v) {
   return a;
 }
 const YEARS = ["1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year"];
+const SCHOOLS = ["CSUCC", "FSUU", "CITCI", "CSU"];
 const answer = (v) => textError(v, "Answer", 2, 50, false, false);
 
 const rules = {
@@ -26,7 +27,7 @@ const rules = {
   province: (v) => textError(v, "Province", 2, 50, false, true),
   country: (v) => textError(v, "Country", 2, 50, false, true),
   zip: (v) => !v ? "ZIP Code is required." : /^\d{4}$/.test(v) ? "" : "ZIP Code must be exactly 4 digits.",
-  school: (v) => textError(v, "School / University", 2, 50, false, false),
+  school: (v) => SCHOOLS.includes(v) ? "" : "Please select a valid school / university.",
   year: (v) => YEARS.includes(v) ? "" : "Please select a valid year level.",
   mobile: (v) => /^09\d{9}$/.test(v) ? "" : "Mobile number must be 11 digits and start with 09.",
   validuntil: (v) => !v ? "Student ID validity date is required." : new Date(v) < new Date(new Date().toDateString()) ? "Student ID must still be valid today." : "",
@@ -42,6 +43,10 @@ const rules = {
 const validateAll = bindRules(rules);
 bindCaptcha();
 bindMeter();
+bindPwToggles();
+const thisYear = new Date().getFullYear();
+bindDateSelects("birth", thisYear, thisYear - 100);
+bindDateSelects("validuntil", thisYear, thisYear + 10);
 
 byId("ext").addEventListener("change", (e) => { byId("extother-field").hidden = e.target.value !== "Other"; });
 byId("birth").addEventListener("change", (e) => {

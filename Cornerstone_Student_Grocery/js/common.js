@@ -10,6 +10,7 @@ function setError(input, msg) {
   if (!p) { p = document.createElement("p"); p.className = "error"; p.setAttribute("role", "alert"); field.appendChild(p); }
   p.textContent = msg;
   input.classList.toggle("invalid", !!msg);
+  field.querySelectorAll(".date-row select").forEach((sel) => sel.classList.toggle("invalid", !!msg));
 }
 
 function nameError(v, label, o = {}) {
@@ -125,3 +126,56 @@ function applyFlash() {
   if (first) first.focus();
 }
 function csrfToken() { return document.querySelector('meta[name="csrf"]').content; }
+
+// ---- Month / Day / Year dropdowns ----
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function bindDateSelects(id, firstYear, lastYear) {
+  const hidden = byId(id), m = byId(id + "_m"), d = byId(id + "_d"), y = byId(id + "_y");
+  if (!hidden || !m || !d || !y) return;
+  const add = (sel, v, text) => { const o = document.createElement("option"); o.value = v; o.textContent = text; sel.appendChild(o); };
+  MONTHS.forEach((name, i) => add(m, String(i + 1), name));
+  const step = firstYear <= lastYear ? 1 : -1;
+  for (let yr = firstYear; yr !== lastYear + step; yr += step) add(y, String(yr), String(yr));
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // Only offer days that exist in the chosen month/year (Feb 30 cannot be picked)
+  function fillDays() {
+    const keep = d.value;
+    const days = m.value && y.value ? new Date(Number(y.value), Number(m.value), 0).getDate() : 31;
+    d.length = 1;
+    for (let i = 1; i <= days; i++) add(d, String(i), String(i));
+    d.value = keep && Number(keep) <= days ? keep : "";
+  }
+  const compose = () => (m.value && d.value && y.value ? `${y.value}-${pad(m.value)}-${pad(d.value)}` : "");
+
+  function sync() {
+    fillDays();
+    hidden.value = compose();
+    hidden.dispatchEvent(new Event("change"));                      // updates the age box
+    if (hidden.value) hidden.dispatchEvent(new Event("blur"));      // runs the field's validation rule
+  }
+  [m, d, y].forEach((s) => s.addEventListener("change", sync));
+
+  // When the server sends an old value back, show it in the dropdowns
+  hidden.addEventListener("change", () => {
+    if (hidden.value === compose()) return;
+    const [yy, mm, dd] = hidden.value.split("-");
+    if (!yy || !mm || !dd) return;
+    y.value = String(Number(yy)); m.value = String(Number(mm)); fillDays(); d.value = String(Number(dd));
+  });
+  fillDays();
+}
+
+// ---- Show/hide password buttons ----
+function bindPwToggles() {
+  document.querySelectorAll(".pw-toggle").forEach((b) => {
+    b.addEventListener("click", () => {
+      const input = byId(b.dataset.target);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.classList.toggle("on", show);
+      b.setAttribute("aria-pressed", String(show));
+      b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+}

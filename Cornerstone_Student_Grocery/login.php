@@ -4,7 +4,7 @@ require __DIR__ . '/php/inc/layout.php';
 if (logged_in()) go('account');
 page_start('Log-in', 'login');
 $u = null;
-modal_start();
+modal_start('left');
 modal_switch('No account yet?', 'Register', 'register');
 ?>
 <form class="pop-form" id="login-form" action="php/login" method="post" novalidate>
@@ -24,4 +24,4 @@ modal_switch('No account yet?', 'Register', 'register');
   <p class="links"><a id="forgot" href="forgot" hidden>Forgot Password? Reset Here</a></p>
   <p class="links">No account yet? <a id="register-link" href="register">Please register here</a></p>
 </form>
-<?php modal_end(); page_end(['login', 'modal']); ?>
+<?php modal_end('images/grocery-basket.jpg', 'A shopping cart full of fresh groceries'); page_end(['login', 'modal']); ?>

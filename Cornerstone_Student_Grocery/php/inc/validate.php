@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year'];
+const SCHOOLS = ['CSUCC', 'FSUU', 'CITCI', 'CSU'];
 
 function name_error(string $v, string $label, bool $optional = false, bool $roman = false): string
 {
@@ -107,7 +108,7 @@ function validate_registration(array $p): array
   $e['zip'] = $z === '' ? 'ZIP Code is required.' : (preg_match('/^\d{4}$/D', $z) ? '' : 'ZIP Code must be exactly 4 digits.');
 
   // Student membership (system) fields
-  $e['school'] = text_error($g('school'), 'School / University', 2, 50, false, false);
+   $e['school'] = in_array($g('school'), SCHOOLS, true) ? '' : 'Please select a valid school / university.';   // dropdown whitelist $e['school'] = text_error($g('school'), 'School / University', 2, 50, false, false);
   $e['year']   = in_array($g('year'), YEARS, true) ? '' : 'Please select a valid year level.';      // dropdown whitelist
   $e['mobile'] = preg_match('/^09\d{9}$/D', $g('mobile')) ? '' : 'Mobile number must be 11 digits and start with 09.';
   $v = $g('validuntil');
