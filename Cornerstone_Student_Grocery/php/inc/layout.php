@@ -85,14 +85,18 @@ function page_start(
         '>';
 }
 
-function page_end(array $scripts = []): void
+function page_end(array $scripts = [], bool $showFooter = true): void
 {
     // EXISTING FOOTER PRESERVED
     echo '</main>';
 
+echo '</main>';
+
+if ($showFooter) {
     echo '<footer class="site-footer">';
     echo '© 2026 Aillen Kaye D. Pilapil. All rights reserved.';
     echo '</footer>';
+}
 
     if (logged_in()) {
 

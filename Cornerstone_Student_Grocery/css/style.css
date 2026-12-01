@@ -1561,3 +1561,10 @@ body:has(.home-page) main {
         align-items: flex-start;
     }
 }
+/* ---------- Idle warning pop-up (dims the page behind it) ---------- */
+.idle-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;
+  background: #fff; color: #1e1e20; padding: 1.75rem 2.25rem; border-radius: 18px; border: 2px solid var(--gold, #d9b36c);
+  box-shadow: 0 0 0 100vmax rgba(30, 30, 32, .55), 0 12px 40px rgba(0, 0, 0, .4); text-align: center; max-width: 90vw; }
+.idle-box h2 { margin-bottom: .5rem; }
+.idle-box b { color: #a72128; font-size: 1.4rem; }
+.idle-box .btn { margin-top: 1rem; }
