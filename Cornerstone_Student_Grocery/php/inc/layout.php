@@ -49,6 +49,7 @@ function page_start(
     echo '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
     echo '<link rel="stylesheet" href="css/style.css">';
+    echo '<link rel="stylesheet" href="css/modal.css">';
 
     echo '</head>';
 
@@ -126,4 +127,24 @@ function captcha_block(): string
         '</div>' .
         '<input id="captcha" name="captcha" autocomplete="off">' .
         '</div>';
+}
+// ---- Pop-up helpers ----
+function modal_start(): void
+{
+    echo '<div class="modal" id="modal">';
+    echo '<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">';
+    echo '<a class="close" href="index" aria-label="Close">×</a>';
+    echo '<div class="modal-form">';
+}
+
+function modal_switch(string $text, string $label, string $href): void
+{
+    echo '<p class="switch-row">' . e($text) . ' <a href="' . e($href) . '">' . e($label) . '</a></p>';
+}
+
+function modal_end(): void
+{
+    echo '</div>';
+    echo '<aside class="modal-art"><p class="tagline">Best Deals Right <span>around the Corner!</span></p></aside>';
+    echo '</div></div>';
 }

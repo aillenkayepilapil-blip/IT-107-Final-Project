@@ -3,9 +3,13 @@ declare(strict_types=1);
 require __DIR__ . '/php/inc/layout.php';
 if (logged_in()) go('account');
 page_start('Log-in', 'login');
+$u = null;
+require __DIR__ . '/php/inc/home.php';
+modal_start();
+modal_switch('No account yet?', 'Register', 'register');
 ?>
-<form class="card narrow" id="login-form" action="php/login" method="post" novalidate>
-  <h1>Log-in</h1>
+<form class="pop-form" id="login-form" action="php/login" method="post" novalidate>
+  <h2 id="modal-title">Welcome back</h2>
   <?= csrf_field() ?>
   <p class="flash" id="flash-msg" role="status"></p>
   <p class="error" id="form-error" role="alert"></p>
@@ -21,4 +25,4 @@ page_start('Log-in', 'login');
   <p class="links"><a id="forgot" href="forgot" hidden>Forgot Password? Reset Here</a></p>
   <p class="links">No account yet? <a id="register-link" href="register">Please register here</a></p>
 </form>
-<?php page_end(['login']); ?>
+<?php modal_end(); page_end(['login', 'modal']); ?>

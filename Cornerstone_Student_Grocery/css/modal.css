@@ -1,0 +1,68 @@
+.no-scroll { overflow: hidden; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(30, 30, 32, 0.65);
+}
+
+.modal-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  width: 100%;
+  max-width: 940px;
+  max-height: 92vh;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.modal-form { padding: 2rem; overflow-y: auto; }
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.9rem;
+  z-index: 1;
+  font-size: 2rem;
+  line-height: 1;
+  color: #1e1e20;
+  text-decoration: none;
+}
+
+.modal-art {
+  display: flex;
+  align-items: center;
+  padding: 3rem 2.5rem;
+  color: #fff;
+  background:
+    linear-gradient(rgba(167, 33, 40, 0.8), rgba(167, 33, 40, 0.8)),
+    url("../images/3 college students.jpg") center / cover;
+}
+
+.modal-art .tagline { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.15; }
+.modal-art .tagline span { color: #d49792; }
+
+.switch-row { font-size: 0.85rem; margin: 0 1.5rem 1rem 0; text-align: right; }
+.switch-row a { color: #a72128; font-weight: 600; }
+
+.pop-form { max-width: none; border: 0; box-shadow: none; padding: 0; background: none; }
+.pop-form h2 { font-size: 1.4rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+.pop-form .grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.pop-form.otp-resend { margin-top: 1rem; }
+
+.steps { display: flex; gap: 1rem; list-style: none; margin: 0.5rem 0 1rem; font-size: 0.85rem; color: #b3ad90; }
+.steps li + li::before { content: "—"; margin-right: 1rem; }
+.steps li.active { color: #1e1e20; font-weight: 600; }
+
+.nav-row { display: flex; gap: 0.75rem; margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .modal-box { grid-template-columns: 1fr; }
+  .modal-art { display: none; }
+}
