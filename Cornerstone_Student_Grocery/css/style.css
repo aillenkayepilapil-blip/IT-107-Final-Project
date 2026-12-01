@@ -1572,8 +1572,8 @@ body:has(.home-page) main {
 /* =========================================================
    FORM PAGES (register, log-in, OTP, forgot, change password)
    Shown as a large centred "window" on a dimmed background.
-   ========================================================= */
-body:has(main > form.card) { background: #d9d5c6; }
+   ========================================================= *
+   body:has(main > form.card) { background: #d9d5c6; }
 
 .card { background: #fff; border: 1px solid var(--sage, #b3ad90); border-radius: 18px; padding: 2rem; }
 main > form.card { border-top: 6px solid var(--amber, #cd7d3e); padding: 2.25rem 2.5rem; margin: 1rem auto 1.5rem;
