@@ -125,7 +125,7 @@ main {
     --amber: #d7ad65;
 
     /* Replace with your own image later */
-    --hero-background-image: url("../images/your-background.jpg");
+    
 }
 
 .background-placeholder {
@@ -275,23 +275,72 @@ main {
 
 /* ---------- MEMBERSHIP OFFER ---------- */
 
+
+/* ---------- MEMBERSHIP OFFER ---------- */
+
 .membership-hero {
+    position: relative;
+    isolation: isolate;
+
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+    grid-template-columns: 1.08fr .92fr;
 
-    overflow: hidden;
     min-height: 430px;
+    overflow: hidden;
 
-    border: 1px solid rgba(215,173,101,.55);
+    border: 1px solid rgba(215,173,101,.75);
     border-radius: 25px;
 
-    background: #17191b;
-    box-shadow: 0 12px 34px rgba(20,20,20,.10);
+    background:
+        radial-gradient(
+            ellipse at 78% 35%,
+            rgba(18,78,75,.75),
+            transparent 48%
+        ),
+        linear-gradient(
+            115deg,
+            #151719 0%,
+            #202426 52%,
+            #123d3b 100%
+        );
+
+    box-shadow: 0 12px 34px rgba(20,20,20,.15);
 }
+
+/* BURGUNDY AND GOLD DECORATIVE STRIPE */
+
+.membership-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+
+    top: -30%;
+    left: 57%;
+
+    width: 125px;
+    height: 165%;
+
+    transform: rotate(35deg);
+
+    border-left: 3px solid #d9b36c;
+    border-right: 3px solid #d9b36c;
+
+    background: linear-gradient(
+        90deg,
+        #641323,
+        #a51f32,
+        #641323
+    );
+
+    opacity: .9;
+    pointer-events: none;
+}
+
+/* LEFT SIDE CONTENT */
 
 .hero-copy {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     display: flex;
     flex-direction: column;
@@ -300,20 +349,228 @@ main {
     padding: clamp(1.5rem, 4vw, 3.3rem);
 
     color: #fff;
-
-    background:
-        radial-gradient(
-            ellipse at 100% 10%,
-            rgba(18,78,75,.62),
-            transparent 50%
-        ),
-        linear-gradient(
-            125deg,
-            #151719,
-            #202426 65%,
-            #123d3b
-        );
+    background: transparent;
 }
+
+/* MEMBERSHIP LABEL */
+
+.membership-kicker {
+    align-self: flex-start;
+
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+
+    padding: .48rem .95rem;
+
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+
+    color: #f1c879;
+    font-size: .83rem;
+    font-weight: 600;
+}
+
+.membership-kicker span {
+    font-size: 1rem;
+}
+
+/* HEADLINE */
+
+.membership-hero h1 {
+    max-width: 760px;
+
+    margin: 1.15rem 0 .8rem;
+
+    color: #fff;
+
+    font-size: clamp(2.1rem, 4.2vw, 4.1rem);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -.045em;
+}
+
+.membership-hero h1 em {
+    color: #d83b4b;
+    font-style: normal;
+}
+
+.hero-intro {
+    max-width: 480px;
+    color: #e9e5df;
+    font-size: clamp(.98rem, 1.5vw, 1.2rem);
+}
+
+/* BUTTONS */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 1.55rem;
+}
+
+.hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+
+    min-height: 52px;
+    padding: .75rem 1.5rem;
+
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.hero-join {
+    background: linear-gradient(135deg, #791725, #a51f32);
+    color: #fff;
+}
+
+.hero-benefits {
+    background: rgba(17,20,21,.65);
+    color: #fff;
+}
+
+.hero-actions .btn:hover {
+    filter: brightness(1.15);
+}
+
+/* BENEFITS */
+
+.benefits-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1.2rem;
+    margin-top: 1.25rem;
+}
+
+.benefits-inline > div {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.benefit-symbol {
+    color: #e6bd73;
+    font-size: 1.2rem;
+}
+
+.benefits-inline b {
+    display: block;
+    color: #fff;
+    font-size: .72rem;
+    line-height: 1.25;
+}
+
+.benefits-inline small {
+    display: block;
+    margin-top: .15rem;
+    color: #c8c5bf;
+    font-size: .62rem;
+    line-height: 1.25;
+}
+
+/* RIGHT SIDE: STUDENT IMAGE */
+
+.hero-art {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 430px;
+    padding: 1rem 1rem 1rem 0;
+
+    background: transparent;
+}
+
+.hero-foreground {
+    display: block;
+
+    width: 100%;
+    max-width: 510px;
+    height: 78%;
+
+    object-fit: cover;
+    object-position: center 28%;
+
+    background: #fff;
+
+    box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .membership-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .membership-hero::before {
+        display: none;
+    }
+
+    .hero-art {
+        min-height: 300px;
+        padding: 1rem;
+    }
+
+    .hero-foreground {
+        width: 90%;
+        height: 280px;
+        object-fit: contain;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .membership-hero {
+        border-radius: 17px;
+    }
+
+    .hero-copy {
+        padding: 1.4rem 1.15rem;
+    }
+
+    .membership-hero h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .benefits-inline {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        min-height: 240px;
+    }
+
+    .hero-foreground {
+        width: 100%;
+        height: 230px;
+        object-fit: contain;
+    }
+}
+
+
 
 /* MEMBERSHIP LABEL */
 
@@ -465,27 +722,10 @@ main {
 
 /* ---------- TWO-LAYER HERO IMAGES ---------- */
 
-.hero-art {
-    position: relative;
-    display: grid;
-    place-items: center;
 
-    min-height: 390px;
-    overflow: hidden;
-
-    background-color: #e9e0d1;
-}
 
 /* BACKGROUND PHOTO */
-.hero-background {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: url("../images/grocery blurred bg.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+
 
 /* FOREGROUND PHOTO */
 .hero-foreground {
@@ -540,33 +780,6 @@ main {
 
 /* HERO CORNER MESSAGE */
 
-.hero-art-caption {
-    position: absolute;
-    right: 1.25rem;
-    bottom: 1.25rem;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: .75rem 1rem;
-
-    border: 1px solid rgba(215,173,101,.8);
-    border-radius: 10px;
-
-    background: rgba(23,25,27,.91);
-    color: #fff;
-
-    line-height: 1.2;
-}
-
-.hero-art-caption b {
-    font-size: 1.02rem;
-}
-
-.hero-art-caption span {
-    color: #e2bd78;
-    font-size: .9rem;
-}
 
 /* ---------- GROCERY CATEGORIES ---------- */
 
@@ -772,11 +985,6 @@ main {
     .hero-art {
         min-height: 235px;
         padding: 1rem;
-    }
-
-    .hero-art-caption {
-        right: .7rem;
-        bottom: .7rem;
     }
 
     .category-strip {
