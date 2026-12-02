@@ -124,3 +124,14 @@
   .modal-form { padding: 1.25rem; overflow: visible; }
   .steps .lbl { font-size: .68rem; }
 }
+
+/* ===== Next Step / Register button states ===== */
+.nav-row { justify-content: center; align-items: center; }
+#next, #reg-submit { min-width: 260px; padding: .9rem 2rem; font-size: 1.05rem; border-radius: 999px; border: 0; color: #fff;
+  background: #c8101e; cursor: pointer; transition: background .15s, filter .15s; }
+#next:hover:not(:disabled), #reg-submit:hover:not(:disabled) { background: #a80d19; filter: none; }
+#next:disabled, #reg-submit:disabled,
+#next:disabled:hover, #reg-submit:disabled:hover {
+  background: #a9b3d1; color: rgba(255, 255, 255, .85); cursor: not-allowed; filter: none; box-shadow: none; }
+#next:disabled:active, #reg-submit:disabled:active { transform: none; }
+@media (max-width: 760px) { #next, #reg-submit { min-width: 0; width: 100%; } }

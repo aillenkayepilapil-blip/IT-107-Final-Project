@@ -99,8 +99,8 @@ modal_switch('Already have an account?', 'Sign in', 'login');
 
   <div class="nav-row">
     <button class="btn ghost" type="button" id="prev" hidden>Back</button>
-    <button class="btn" type="button" id="next">Next step</button>
-    <button class="btn" type="submit" id="reg-submit" hidden>Register</button>
+    <button class="btn" type="button" id="next" disabled>Next Step <span aria-hidden="true">→</span></button>
+    <button class="btn" type="submit" id="reg-submit" hidden disabled>Register</button>
   </div>
 </form>
 <?php modal_end('images/student-shopping.jpg', 'Students laughing together in a grocery cart'); page_end(['register', 'steps', 'modal']); ?>
