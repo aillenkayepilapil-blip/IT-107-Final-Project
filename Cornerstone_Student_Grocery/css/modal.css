@@ -135,3 +135,66 @@
   background: #a9b3d1; color: rgba(255, 255, 255, .85); cursor: not-allowed; filter: none; box-shadow: none; }
 #next:disabled:active, #reg-submit:disabled:active { transform: none; }
 @media (max-width: 760px) { #next, #reg-submit { min-width: 0; width: 100%; } }
+
+/* ===== FIX: button fade + self-contained form styling (matches reference) ===== */
+
+/* Next Step / Register: disabled = muted blue-gray, solid (no transparency) */
+#next, #reg-submit { opacity: 1; background: #c8101e; color: #fff; }
+#next:disabled, #reg-submit:disabled,
+#next:disabled:hover, #reg-submit:disabled:hover {
+  opacity: 1;
+  background: #a9b3d1;
+  color: rgba(255, 255, 255, .92);
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* Hidden things stay hidden (honeypot, hidden steps, "Other extension") */
+.pop-form [hidden] { display: none !important; }
+.pop-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Headings and text colour */
+.pop-form { color: #0d2247; }
+.pop-form h2 { color: #0d2247; font-weight: 700; text-transform: none; }
+.step-title { border-left: 4px solid #0d2247; padding-left: .75rem; color: #0d2247; font-size: 1.1rem; margin: 0 0 1rem; }
+
+/* One row per field: label left, input right */
+.pop-form .grid { display: grid; grid-template-columns: 1fr; gap: .55rem; }
+.pop-form .field { display: grid; grid-template-columns: 36% 1fr; column-gap: 1rem; align-items: center; margin: 0; }
+.pop-form .field > label { display: block; margin: 0; font-size: .9rem; font-weight: 500; color: #0d2247; }
+.pop-form .field > :not(label) { grid-column: 2; }
+.pop-form .field.check { display: block; }
+.pop-form .field.check > :not(label) { grid-column: auto; }
+
+.pop-form .field input:not([type="checkbox"]):not([type="hidden"]),
+.pop-form .field select {
+  width: 100%; box-sizing: border-box; padding: .6rem .9rem;
+  border: 1.5px solid #c7d2ec; border-radius: 8px; background: #fff;
+  font: inherit; font-size: .9rem; color: #0d2247;
+}
+.pop-form .field select { cursor: pointer; }
+#ext { width: auto !important; min-width: 120px; justify-self: start; }
+.pop-form .field input[readonly] { background: #e9edf5; color: #6b7690; }
+.pop-form .field input:focus, .pop-form .field select:focus { outline: 3px solid rgba(200, 16, 30, .22); border-color: #c8101e; }
+.pop-form .field input.invalid, .pop-form .field select.invalid { border-color: #c8101e; }
+
+.pop-form .req { color: #c8101e; margin-left: .15rem; }
+.pop-form .opt { font-weight: 400; font-size: .8rem; color: #6b7690; margin-left: .3rem; text-transform: capitalize; }
+.pop-form .opt::before { content: "("; }
+.pop-form .opt::after { content: ")"; }
+
+.pop-form .error { color: #c8101e; font-size: .8rem; margin: .2rem 0 0; }
+.pop-form .note { font-size: .8rem; margin: .2rem 0 0; color: #2f7a3f; }
+.pop-form .note.bad { color: #c8101e; }
+
+/* Password strength bar */
+.pop-form .meter { height: 6px; border-radius: 4px; background: #e3e8f3; margin-top: .35rem; overflow: hidden; }
+.pop-form .meter span { display: block; height: 100%; width: 0; transition: width .2s; }
+.pop-form .meter.weak span { width: 33%; background: #c8101e; }
+.pop-form .meter.medium span { width: 66%; background: #e0a100; }
+.pop-form .meter.strong span { width: 100%; background: #2f9e44; }
+
+@media (max-width: 560px) {
+  .pop-form .field { grid-template-columns: 1fr; }
+  .pop-form .field > :not(label) { grid-column: 1; }
+}
