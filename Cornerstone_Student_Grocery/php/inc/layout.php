@@ -132,7 +132,9 @@ function captcha_block(): string
 // ---- Pop-up helpers ----
 function modal_start(string $art_side = 'right'): void
 {
-        echo '<div class="home-backdrop" aria-hidden="true" inert>';
+    // Home page shown dimmed behind the pop-up
+    require_once __DIR__ . '/home_view.php';
+    echo '<div class="home-backdrop" aria-hidden="true" inert>';
     home_view(null);
     echo '</div>';
     echo '<div class="modal" id="modal">';
