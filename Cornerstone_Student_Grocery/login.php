@@ -12,10 +12,10 @@ modal_switch('No account yet?', 'Register', 'register');
   <?= csrf_field() ?>
   <p class="flash" id="flash-msg" role="status"></p>
   <p class="error" id="form-error" role="alert"></p>
-  <div class="field"><label for="username">Username<span class="req">*</span></label><input id="username" name="username" autocomplete="username"></div>
+  <div class="field"><label for="username">Username<span class="req">*</span></label><input id="username" name="username" autocomplete="username" placeholder="Enter your username"></div>
   <div class="field">
     <label for="password">Password<span class="req">*</span></label>
-    <input id="password" name="password" type="password" autocomplete="current-password">
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
     <label class="inline"><input type="checkbox" id="show-pw"> Show Password</label>
   </div>
   <?= captcha_block() ?>

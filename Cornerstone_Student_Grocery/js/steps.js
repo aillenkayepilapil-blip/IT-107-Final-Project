@@ -34,6 +34,7 @@
     prev.hidden = n === 1;
     next.hidden = n === steps.length;
     submit.hidden = n !== steps.length;
+    document.querySelector(".modal-form")?.scrollTo(0, 0);   // always start a step at the top
     refresh();
   }
 

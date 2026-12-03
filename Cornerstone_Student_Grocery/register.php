@@ -35,16 +35,16 @@ modal_switch('Already have an account?', 'Sign in', 'login');
     <h3 class="step-title">Step 1 of 3 — Personal Information</h3>
     <div class="grid">
       <div class="field"><label for="idnum">ID Number<span class="req">*</span></label><input id="idnum" name="idnum" placeholder="xxxx-xxxx" maxlength="9"></div>
-      <div class="field"><label for="first">First Name<span class="req">*</span></label><input id="first" name="first"></div>
-      <div class="field"><label for="middle">Middle Name<span class="opt">optional</span></label><input id="middle" name="middle"></div>
-      <div class="field"><label for="family">Family Name<span class="req">*</span></label><input id="family" name="family"></div>
+      <div class="field"><label for="first">First Name<span class="req">*</span></label><input id="first" name="first" placeholder="Enter your first name"></div>
+      <div class="field"><label for="middle">Middle Name<span class="opt">optional</span></label><input id="middle" name="middle" placeholder="Enter your middle name"></div>
+      <div class="field"><label for="family">Family Name<span class="req">*</span></label><input id="family" name="family" placeholder="Enter your family name"></div>
       <div class="field">
         <label for="ext">Name Extension<span class="opt">optional</span></label>
         <select id="ext" name="ext"><option value="">None</option><option>Jr.</option><option>Sr.</option><option>Other</option></select>
       </div>
       <div class="field" id="extother-field" hidden><label for="extother">Other Extension<span class="req">*</span></label><input id="extother" name="extother" placeholder="I, II, III, IV, IX, X"></div>
       <div class="field date-field"><label id="birth-label">Birthdate<span class="req">*</span></label><?= date_selects('birth', 'Birthdate') ?></div>
-      <div class="field"><label for="age">Age</label><input id="age" readonly tabindex="-1" placeholder="Auto-calculated from birthdate" aria-label="Age (calculated automatically from your birthdate)"></div>
+      <div class="field"><label for="age">Age</label><input id="age" readonly tabindex="-1"></div>
     </div>
   </div>
 
@@ -52,12 +52,12 @@ modal_switch('Already have an account?', 'Sign in', 'login');
   <div class="step" data-step="2">
     <h3 class="step-title">Step 2 of 3 — Address &amp; College Information</h3>
     <div class="grid">
-      <div class="field"><label for="street">Purok / Street<span class="req">*</span></label><input id="street" name="street"></div>
-      <div class="field"><label for="barangay">Barangay<span class="req">*</span></label><input id="barangay" name="barangay"></div>
-      <div class="field"><label for="city">Municipality / City<span class="req">*</span></label><input id="city" name="city"></div>
-      <div class="field"><label for="province">Province<span class="req">*</span></label><input id="province" name="province"></div>
-      <div class="field"><label for="country">Country<span class="req">*</span></label><input id="country" name="country"></div>
-      <div class="field"><label for="zip">ZIP Code<span class="req">*</span></label><input id="zip" name="zip" inputmode="numeric" maxlength="4"></div>
+      <div class="field"><label for="street">Purok / Street<span class="req">*</span></label><input id="street" name="street" placeholder="House no. / Purok / Street"></div>
+      <div class="field"><label for="barangay">Barangay<span class="req">*</span></label><input id="barangay" name="barangay" placeholder="Enter your barangay"></div>
+      <div class="field"><label for="city">Municipality / City<span class="req">*</span></label><input id="city" name="city" placeholder="Enter your municipality / city"></div>
+      <div class="field"><label for="province">Province<span class="req">*</span></label><input id="province" name="province" placeholder="Enter your province"></div>
+      <div class="field"><label for="country">Country<span class="req">*</span></label><input id="country" name="country" placeholder="Enter your country"></div>
+      <div class="field"><label for="zip">ZIP Code<span class="req">*</span></label><input id="zip" name="zip" inputmode="numeric" maxlength="4" placeholder="4-digit ZIP code"></div>
       <div class="field">
         <label for="school">School / University<span class="req">*</span></label>
         <select id="school" name="school"><option value="">Select school / university</option>
@@ -79,19 +79,19 @@ modal_switch('Already have an account?', 'Sign in', 'login');
   <div class="step" data-step="3">
     <h3 class="step-title">Step 3 of 3 — Account &amp; Verification</h3>
     <div class="grid">
-      <div class="field"><label for="email">Email<span class="req">*</span></label><input id="email" name="email" type="email"></div>
-      <div class="field"><label for="username">Username<span class="req">*</span></label><input id="username" name="username" autocomplete="username"><p class="note" id="username-note"></p></div>
+      <div class="field"><label for="email">Email<span class="req">*</span></label><input id="email" name="email" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="username">Username<span class="req">*</span></label><input id="username" name="username" autocomplete="username" placeholder="7 to 19 letters and digits"><p class="note" id="username-note"></p></div>
       <div class="field">
         <label for="password">Password<span class="req">*</span></label>
-        <div class="pw-wrap"><input id="password" name="password" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" data-target="password" aria-label="Show password" aria-pressed="false"></button></div>
+        <div class="pw-wrap"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-toggle" data-target="password" aria-label="Show password" aria-pressed="false"></button></div>
         <div class="meter" id="meter"><span></span></div><p class="note" id="meter-label">Strength: -</p>
       </div>
-      <div class="field"><label for="confirm">Re-enter Password<span class="req">*</span></label><div class="pw-wrap"><input id="confirm" name="confirm" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" data-target="confirm" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="field"><label for="confirm">Re-enter Password<span class="req">*</span></label><div class="pw-wrap"><input id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password"><button type="button" class="pw-toggle" data-target="confirm" aria-label="Show password" aria-pressed="false"></button></div></div>
       <?php foreach (SEED['questions'] as $i => $qn): $n = $i + 1; ?>
-        <div class="field"><label for="qa<?= $n ?>"><?= e(QUESTIONS[$qn]) ?><span class="req">*</span></label><input id="qa<?= $n ?>" name="qa<?= $n ?>" autocomplete="off"></div>
+        <div class="field"><label for="qa<?= $n ?>"><?= e(QUESTIONS[$qn]) ?><span class="req">*</span></label><input id="qa<?= $n ?>" name="qa<?= $n ?>" autocomplete="off" placeholder="Enter your answer"></div>
       <?php endforeach; ?>
+      <?= captcha_block() ?>
     </div>
-    <?= captcha_block() ?>
     <div class="field check">
       <label><input type="checkbox" id="consent" name="consent"> <span>I have read the <a href="privacy" target="_blank" rel="noopener">Privacy Notice</a> and agree to the collection and processing of my personal data in accordance with the Data Privacy Act of 2012 (RA 10173).<span class="req">*</span></span></label>
     </div>

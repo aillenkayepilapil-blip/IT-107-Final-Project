@@ -14,9 +14,9 @@ function setError(input, msg) {
 }
 
 function nameError(v, label, o = {}) {
+  v = v.trim();   // spaces at the start or end are allowed (the server trims them)
   if (!v) return o.optional ? "" : `${label} is required.`;
   if (o.roman && /^[IVX]+$/.test(v)) return "";
-  if (v !== v.trim()) return "Spaces at the start or end are not allowed.";
   if (/\s{2,}/.test(v)) return "Double space is not allowed.";
   if (/\d/.test(v)) return `Numbers are not allowed in ${label}.`;
   if (/[^A-Za-z ]/.test(v)) return `Special characters are not allowed in ${label}.`;
@@ -31,13 +31,12 @@ function nameError(v, label, o = {}) {
 }
 
 function textError(v, label, min, max, digits, title) {
+  v = v.trim();   // spaces at the start or end are allowed (the server trims them)
   if (!v) return `${label} is required.`;
-  if (v !== v.trim()) return "Spaces at the start or end are not allowed.";
   if (/\s{2,}/.test(v)) return "Double space is not allowed.";
   if (!(digits ? /^[A-Za-z0-9 ]+$/ : /^[A-Za-z ]+$/).test(v)) return `${label} may contain ${digits ? "letters, numbers and spaces" : "letters and spaces"} only.`;
   if (v.length < min) return `${label} must be at least ${min} characters.`;
   if (v.length > max) return `${label} must not exceed ${max} characters.`;
-  if (title && !v.split(" ").every(titleCase)) return `${label} must be in Title Case.`;
   return "";
 }
 

@@ -71,8 +71,10 @@ body[data-idle="0"] .pop-form .field>:not(label){grid-column:auto}
 body[data-idle="0"] .pop-form .field input:not([type="checkbox"]):not([type="hidden"]),body[data-idle="0"] .pop-form .field select{width:100%;height:38px;box-sizing:border-box;padding:0 .75rem;border:1px solid #d6d6d6;border-radius:3px;background:#fff;font:inherit;font-size:.8rem;color:#111}
 body[data-idle="0"] .pop-form .field input:focus,body[data-idle="0"] .pop-form .field select:focus{outline:0;border-color:#20a436;box-shadow:0 0 0 3px rgba(32,164,54,.18)}
 body[data-idle="0"] .pop-form .field input[readonly]{background:#f3f3f3;color:#777}
+body[data-idle="0"] .pop-form #age{pointer-events:none;cursor:not-allowed}
+body[data-idle="0"] .pop-form #age::placeholder{color:#8a8a8a;font-style:italic}
 body[data-idle="0"] .pop-form .req{color:#d3202f}
-body[data-idle="0"] .pop-form .opt{margin-left:.3rem;font-size:.68rem;font-weight:400;color:#888}
+body[data-idle="0"] .pop-form .opt{margin-left:.3rem;font-size:.68rem;font-weight:400;color:#d3202f}
 body[data-idle="0"] .pop-form .field.check label{display:flex;gap:.5rem;font-size:.7rem;font-weight:400;line-height:1.4;color:#444}
 body[data-idle="0"] .pop-form label.inline{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;font-size:.72rem;font-weight:400}
 body[data-idle="0"] .pop-form>.field{margin-bottom:.7rem}
@@ -102,6 +104,9 @@ body[data-idle="0"] .nav-row #prev{flex:0 0 auto;width:auto}
   body[data-idle="0"] #reg-form .grid .date-field,body[data-idle="0"] #reg-form .grid #extother-field{grid-column:1/-1}
   body[data-idle="0"] #reg-form .field>label{margin-bottom:.15rem}
   body[data-idle="0"] #reg-form .field input:not([type="checkbox"]):not([type="hidden"]),body[data-idle="0"] #reg-form .field select{height:34px}
+  body[data-idle="0"] #reg-form .captcha{gap:.4rem;margin-bottom:.3rem}
+  body[data-idle="0"] #reg-form .captcha-img{width:130px;height:auto}
+  body[data-idle="0"] #reg-form .captcha .btn.ghost{height:30px;padding:0 .6rem;font-size:.72rem}
   body[data-idle="0"] #reg-form .nav-row{position:sticky;bottom:0;z-index:2;margin-top:.7rem;padding:.6rem 0 0;background:#fff}
 }
 
@@ -121,6 +126,3 @@ body[data-idle="0"] .nav-row #prev{flex:0 0 auto;width:auto}
   .cs-footer__main{grid-template-columns:1fr}
   .cs-btn{width:100%;justify-content:center}
 }
-
-body[data-idle="0"] .pop-form #age{pointer-events:none;cursor:not-allowed}
-body[data-idle="0"] .pop-form #age::placeholder{color:#8a8a8a;font-style:italic}
