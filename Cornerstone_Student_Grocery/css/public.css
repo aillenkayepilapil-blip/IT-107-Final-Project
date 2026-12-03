@@ -52,6 +52,10 @@ body[data-idle="0"] .modal-form{display:flex;flex-direction:column;min-height:0;
 body[data-idle="0"] .switch-row{order:9;margin:1rem 0 0;text-align:center;font-size:.75rem;color:#555}
 body[data-idle="0"] .switch-row a{color:#111;font-weight:700}
 body[data-idle="0"] .modal-box:has(#login-form) .switch-row{display:none}
+body[data-idle="0"] .modal-form[data-step="2"] .switch-row,body[data-idle="0"] .modal-form[data-step="3"] .switch-row{display:none}
+body[data-idle="0"] .modal-form{scrollbar-gutter:stable}
+body[data-idle="0"] .pop-form .note.pending{opacity:.55}
+body[data-idle="0"] #username-note{min-height:1.2rem}
 body[data-idle="0"] .pop-form{color:#1a1a1a}
 body[data-idle="0"] .pop-form h2{margin:.2rem 0 1rem;font-size:1.3rem;font-weight:700;text-align:center;text-transform:capitalize;color:#111}
 

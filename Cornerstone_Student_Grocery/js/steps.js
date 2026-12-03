@@ -34,7 +34,8 @@
     prev.hidden = n === 1;
     next.hidden = n === steps.length;
     submit.hidden = n !== steps.length;
-    document.querySelector(".modal-form")?.scrollTo(0, 0);   // always start a step at the top
+    const col = document.querySelector(".modal-form");
+    if (col) { col.dataset.step = n; col.scrollTo(0, 0); }   // CSS hides the "Sign in" link after step 1; each step starts at the top
     refresh();
   }
 

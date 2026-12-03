@@ -56,18 +56,21 @@ byId("birth").addEventListener("change", (e) => {
 applyFlash();    // errors and old values sent back by the server
 
 // Live username check: php/check_username (a username counts as free only if the server says so)
+let nameCheck = 0;   // lets us ignore a slow reply for a name that was already replaced
 byId("username").addEventListener("input", async (e) => {
-  const note = byId("username-note");
-  note.textContent = "";
-  note.className = "note";
-  if (usernameError(e.target.value)) return;
+  const note = byId("username-note"), id = ++nameCheck;
+  if (usernameError(e.target.value)) { note.textContent = ""; note.className = "note"; return; }
+  note.classList.add("pending");   // keep the old message (and its height) until the server answers: no flicker
   try {
     const res = await fetch("php/check_username", { method: "POST", body: new URLSearchParams({ csrf: csrfToken(), u: e.target.value }) });
     const data = await res.json();
+    if (id !== nameCheck) return;
     note.textContent = data.taken ? "Username is already taken." : "Username is available.";
     note.className = "note" + (data.taken ? " bad" : "");
   } catch (err) {
+    if (id !== nameCheck) return;
     note.textContent = "Availability will be confirmed when you register.";
+    note.className = "note";
   }
 });
 
