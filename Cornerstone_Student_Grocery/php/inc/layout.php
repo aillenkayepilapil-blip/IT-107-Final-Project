@@ -46,7 +46,7 @@ function page_start(
     echo '<title>' . e($title) . ' - ' .
         e(SYSTEM_NAME) . '</title>';
 
-    echo '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">';
+    echo '<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">';
 
     echo '<link rel="stylesheet" href="css/style.css">';
     echo '<link rel="stylesheet" href="css/modal.css">';
