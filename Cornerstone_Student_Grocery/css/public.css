@@ -121,3 +121,6 @@ body[data-idle="0"] .nav-row #prev{flex:0 0 auto;width:auto}
   .cs-footer__main{grid-template-columns:1fr}
   .cs-btn{width:100%;justify-content:center}
 }
+
+body[data-idle="0"] .pop-form #age{pointer-events:none;cursor:not-allowed}
+body[data-idle="0"] .pop-form #age::placeholder{color:#8a8a8a;font-style:italic}

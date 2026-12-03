@@ -44,7 +44,7 @@ modal_switch('Already have an account?', 'Sign in', 'login');
       </div>
       <div class="field" id="extother-field" hidden><label for="extother">Other Extension<span class="req">*</span></label><input id="extother" name="extother" placeholder="I, II, III, IV, IX, X"></div>
       <div class="field date-field"><label id="birth-label">Birthdate<span class="req">*</span></label><?= date_selects('birth', 'Birthdate') ?></div>
-      <div class="field"><label for="age">Age</label><input id="age" readonly tabindex="-1"></div>
+      <div class="field"><label for="age">Age</label><input id="age" readonly tabindex="-1" placeholder="Auto-calculated from birthdate" aria-label="Age (calculated automatically from your birthdate)"></div>
     </div>
   </div>
 
