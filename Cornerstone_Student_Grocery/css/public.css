@@ -40,7 +40,7 @@ body[data-idle="0"]:has(.cs-home){background:#fff}
 
 /* ---------- Pop-up (log-in / register / OTP) ---------- */
 body[data-idle="0"] .modal{padding:1rem;background:rgba(20,22,22,.62)}
-body[data-idle="0"] .modal-box{display:grid;grid-template-columns:1fr 1fr;max-width:760px;min-height:min(520px,92vh);max-height:92vh;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
+body[data-idle="0"] .modal-box{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);max-width:760px;min-height:min(520px,92vh);max-height:92vh;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}
 body[data-idle="0"] .modal-box:has(#login-form) .modal-art{order:2}
 body[data-idle="0"] .modal-box:has(#reg-form) .modal-art{order:-1}
 body[data-idle="0"] .modal-art.has-photo{position:relative;padding:0;background:#fff}
@@ -89,6 +89,21 @@ body[data-idle="0"] .pop-form .btn:disabled,body[data-idle="0"] #next:disabled,b
 body[data-idle="0"] .pop-form .btn.ghost{height:42px;padding:0 1rem;border:1px solid #cfcfcf;border-radius:3px;background:#fff;color:#222;font-size:.8rem;font-weight:600}
 body[data-idle="0"] .nav-row{display:flex;gap:.6rem;margin-top:1rem}
 body[data-idle="0"] .nav-row #prev{flex:0 0 auto;width:auto}
+
+/* ---------- Register: compact two-column steps, buttons always visible (desktop/tablet) ---------- */
+@media(min-width:761px){
+  body[data-idle="0"] .modal-box{max-height:94vh}
+  body[data-idle="0"] .modal-box:has(#reg-form){max-width:900px;grid-template-columns:.8fr 1.2fr}
+  body[data-idle="0"] .modal-box:has(#reg-form) .modal-form{padding:1.2rem 2rem 1rem}
+  body[data-idle="0"] #reg-form h2{margin:0 0 .5rem;font-size:1.2rem}
+  body[data-idle="0"] #reg-form .steps{margin:0 0 .6rem}
+  body[data-idle="0"] #reg-form .step-title{margin:0 0 .6rem}
+  body[data-idle="0"] #reg-form .grid{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:.5rem .9rem}
+  body[data-idle="0"] #reg-form .grid .date-field,body[data-idle="0"] #reg-form .grid #extother-field{grid-column:1/-1}
+  body[data-idle="0"] #reg-form .field>label{margin-bottom:.15rem}
+  body[data-idle="0"] #reg-form .field input:not([type="checkbox"]):not([type="hidden"]),body[data-idle="0"] #reg-form .field select{height:34px}
+  body[data-idle="0"] #reg-form .nav-row{position:sticky;bottom:0;z-index:2;margin-top:.7rem;padding:.6rem 0 0;background:#fff}
+}
 
 /* ---------- Responsive ---------- */
 @media(max-width:900px){
