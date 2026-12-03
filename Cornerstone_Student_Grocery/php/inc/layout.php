@@ -50,6 +50,7 @@ function page_start(
 
     echo '<link rel="stylesheet" href="css/style.css">';
     echo '<link rel="stylesheet" href="css/modal.css">';
+    echo '<link rel="stylesheet" href="css/public.css">';
 
     echo '</head>';
 
@@ -131,6 +132,9 @@ function captcha_block(): string
 // ---- Pop-up helpers ----
 function modal_start(string $art_side = 'right'): void
 {
+        echo '<div class="home-backdrop" aria-hidden="true" inert>';
+    home_view(null);
+    echo '</div>';
     echo '<div class="modal" id="modal">';
     echo '<div class="modal-box' . ($art_side === 'left' ? ' art-left' : '') . '" role="dialog" aria-modal="true" aria-labelledby="modal-title">';
     echo '<a class="close" href="index" aria-label="Close">×</a>';
