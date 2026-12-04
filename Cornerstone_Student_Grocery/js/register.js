@@ -30,7 +30,6 @@ const rules = {
   school: (v) => SCHOOLS.includes(v) ? "" : "Please select a valid school / university.",
   year: (v) => YEARS.includes(v) ? "" : "Please select a valid year level.",
   mobile: (v) => /^09\d{9}$/.test(v) ? "" : "Mobile number must be 11 digits and start with 09.",
-  validuntil: (v) => !v ? "Student ID validity date is required." : new Date(v) < new Date(new Date().toDateString()) ? "Student ID must still be valid today." : "",
   email: (v) => !v ? "Email is required." : v.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "Please enter a valid email address." : "",
   username: usernameError,
   password: passwordError,
@@ -46,7 +45,6 @@ bindMeter();
 bindPwToggles();
 const thisYear = new Date().getFullYear();
 bindDateSelects("birth", thisYear, thisYear - 100);
-bindDateSelects("validuntil", thisYear, thisYear + 10);
 
 byId("ext").addEventListener("change", (e) => { byId("extother-field").hidden = e.target.value !== "Other"; });
 byId("birth").addEventListener("change", (e) => {

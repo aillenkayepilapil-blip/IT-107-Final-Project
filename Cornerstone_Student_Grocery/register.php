@@ -71,7 +71,6 @@ modal_switch('Already have an account?', 'Sign in', 'login');
         </select>
       </div>
       <div class="field"><label for="mobile">Mobile Number<span class="req">*</span></label><input id="mobile" name="mobile" inputmode="numeric" placeholder="09000000000" maxlength="11"></div>
-      <div class="field date-field"><label id="validuntil-label">Student ID Valid Until<span class="req">*</span></label><?= date_selects('validuntil', 'Student ID valid until') ?></div>
     </div>
   </div>
 

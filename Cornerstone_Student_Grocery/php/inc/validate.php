@@ -9,7 +9,6 @@ function name_error(string $v, string $label, bool $optional = false, bool $roma
 {
   if ($v === '') return $optional ? '' : "$label is required.";
   if ($roman && preg_match('/^[IVX]+$/D', $v)) return '';
-  if ($v !== trim($v)) return 'Spaces at the start or end are not allowed.';
   if (preg_match('/\s{2,}/', $v)) return 'Double space is not allowed.';
   if (preg_match('/\d/', $v)) return "Numbers are not allowed in $label.";
   if (preg_match('/[^A-Za-z ]/', $v)) return "Special characters are not allowed in $label.";
@@ -26,13 +25,11 @@ function name_error(string $v, string $label, bool $optional = false, bool $roma
 function text_error(string $v, string $label, int $min, int $max, bool $digits, bool $title): string
 {
   if ($v === '') return "$label is required.";
-  if ($v !== trim($v)) return 'Spaces at the start or end are not allowed.';
   if (preg_match('/\s{2,}/', $v)) return 'Double space is not allowed.';
   if (!preg_match($digits ? '/^[A-Za-z0-9 ]+$/D' : '/^[A-Za-z ]+$/D', $v))
     return "$label may contain " . ($digits ? 'letters, numbers and spaces' : 'letters and spaces') . ' only.';
   if (strlen($v) < $min) return "$label must be at least $min characters.";
   if (strlen($v) > $max) return "$label must not exceed $max characters.";
-  if ($title) foreach (explode(' ', $v) as $w) if ($w !== ucfirst(strtolower($w))) return "$label must be in Title Case.";
   return '';
 }
 
@@ -111,10 +108,6 @@ function validate_registration(array $p): array
    $e['school'] = in_array($g('school'), SCHOOLS, true) ? '' : 'Please select a valid school / university.';   // dropdown whitelist $e['school'] = text_error($g('school'), 'School / University', 2, 50, false, false);
   $e['year']   = in_array($g('year'), YEARS, true) ? '' : 'Please select a valid year level.';      // dropdown whitelist
   $e['mobile'] = preg_match('/^09\d{9}$/D', $g('mobile')) ? '' : 'Mobile number must be 11 digits and start with 09.';
-  $v = $g('validuntil');
-  if ($v === '') $e['validuntil'] = 'Student ID validity date is required.';
-  elseif (!valid_date($v)) $e['validuntil'] = 'Please enter a valid date.';
-  else $e['validuntil'] = $v < date('Y-m-d') ? 'Student ID must still be valid today.' : '';
 
   $m = $g('email');
   $e['email'] = ($m === '' ) ? 'Email is required.' : ((strlen($m) > 100 || !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/D', $m) || !filter_var($m, FILTER_VALIDATE_EMAIL)) ? 'Please enter a valid email address.' : '');
@@ -126,4 +119,12 @@ function validate_registration(array $p): array
   $e['consent'] = isset($p['consent']) ? '' : 'You must agree to the Privacy Notice to register.';
 
   return array_filter($e, fn($m) => $m !== '');
+}
+
+// Profile edit: the same rules as registration for the fields a student may change (no username, password, answers or consent).
+function validate_profile(array $p): array
+{
+  $skip = ['username', 'password', 'confirm', 'qa1', 'qa2', 'qa3', 'consent'];
+  $p += ['username' => 'Placeholder1', 'password' => 'Aa1!Aa1!Aa1!', 'confirm' => 'Aa1!Aa1!Aa1!', 'qa1' => 'xx', 'qa2' => 'xx', 'qa3' => 'xx', 'consent' => '1'];
+  return array_diff_key(validate_registration($p), array_flip($skip));
 }

@@ -9,6 +9,7 @@ function nav_links(string $page): string
 
     if (logged_in()) {
         return $home .
+            '<a href="account">Profile</a>' .
             '<form class="logout-form" method="post" action="php/logout">' .
             csrf_field() .
             '<button type="submit" class="linkbtn">Log-out</button>' .
@@ -35,7 +36,7 @@ function page_start(
 ): void {
 
     $flash = flash_take();
-    $idle = logged_in() ? SEED['idleMinutes'] : 0;
+    $idle = session_is_admin() ? SEED['idleMinutes'] : 0;   // the inactivity timeout is for administrators only
 
     echo '<!DOCTYPE html><html lang="en"><head>';
 
@@ -46,7 +47,7 @@ function page_start(
     echo '<title>' . e($title) . ' - ' .
         e(SYSTEM_NAME) . '</title>';
 
-    echo '<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">';
+    echo '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
     echo '<link rel="stylesheet" href="css/style.css">';
     echo '<link rel="stylesheet" href="css/modal.css">';
@@ -56,7 +57,7 @@ function page_start(
 
     echo '<body data-flash="' .
         e(json_encode($flash, JSON_INVALID_UTF8_SUBSTITUTE)) .
-        '" data-idle="' . $idle . '">';
+        '" data-idle="' . $idle . '" data-auth="' . (logged_in() ? 'in' : 'out') . '">';
 
     // TOP SYSTEM NAME
     echo '<div class="system-name">' .
@@ -97,7 +98,7 @@ function page_end(array $scripts = [], bool $showFooter = true): void
         echo '</footer>';
     }
 
-    if (logged_in()) {
+    if (session_is_admin()) {
         echo '<div class="idle-box" id="idle-box" role="alertdialog" aria-labelledby="idle-title" hidden>';
         echo '<h2 id="idle-title">Are you still there?</h2>';
         echo '<p>You will be logged out in <b id="idle-left">10</b> seconds because of inactivity.</p>';
@@ -111,7 +112,7 @@ function page_end(array $scripts = [], bool $showFooter = true): void
         echo '<script src="js/' . e($s) . '.js"></script>';
     }
 
-    if (logged_in()) {
+    if (session_is_admin()) {
         echo '<script src="js/idle.js"></script>';
     }
 
@@ -126,7 +127,7 @@ function captcha_block(): string
         '<img id="captcha-img" class="captcha-img" src="php/captcha" width="170" height="56" alt="CAPTCHA image">' .
         '<button type="button" class="btn ghost" id="captcha-refresh">Refresh</button>' .
         '</div>' .
-        '<input id="captcha" name="captcha" autocomplete="off">' .
+        '<input id="captcha" name="captcha" autocomplete="off" placeholder="Enter the characters shown">' .
         '</div>';
 }
 // ---- Pop-up helpers ----

@@ -80,6 +80,7 @@ function end_session(): void
   session_start();                                   // a brand-new empty session (for flash messages)
 }
 function logged_in(): bool { return !empty($_SESSION['uid']); }
+function session_is_admin(): bool { return logged_in() && ($_SESSION['role'] ?? '') === 'admin'; }
 function require_login(): void { if (!logged_in()) go('login'); }
 function current_user(): ?array
 {
@@ -90,13 +91,20 @@ function current_user(): ?array
 function user_by_id(string $id): ?array { $u = q('SELECT * FROM users WHERE id_number = ?', [$id])->fetch(); return $u ?: null; }
 function user_by_username(string $name): ?array { $u = q('SELECT * FROM users WHERE username = ?', [$name])->fetch(); return $u ?: null; }
 
-if (logged_in()) {                                   // idle timeout is enforced HERE, on the server
-  if (time() - (int) ($_SESSION['last'] ?? 0) > SEED['idleMinutes'] * 60) {
+if (logged_in()) {                                   // idle timeout is enforced HERE, on the server (administrator sessions only)
+  if (session_is_admin() && time() - (int) ($_SESSION['last'] ?? 0) > SEED['idleMinutes'] * 60) {
     end_session();
     flash_set(['msg' => 'You were logged out because of inactivity.']);
     go('login');
   }
   if (!defined('NO_TOUCH')) $_SESSION['last'] = time();
+}
+
+// +0.5 Student Points for the first sign-in of each day. Quietly does nothing until the points columns exist (sql/upgrade_profile.sql).
+function award_signin_points(string $id): void
+{
+  try { q('UPDATE users SET points = points + 0.5, points_day = ? WHERE id_number = ? AND (points_day IS NULL OR points_day <> ?)', [date('Y-m-d'), $id, date('Y-m-d')]); }
+  catch (Throwable $e) { /* points columns not added yet */ }
 }
 
 // The "half logged-in" state between password and OTP. It is NOT a session login.
