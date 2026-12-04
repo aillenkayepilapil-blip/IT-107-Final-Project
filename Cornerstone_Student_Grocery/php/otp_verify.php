@@ -14,7 +14,7 @@ $user = user_by_id($pre['id']);
 if (!$user) go('login');
 unset($_SESSION['pre']);
 
-if ($pre['purpose'] === 'register') {
+if ($pre['purpose'] === 'register') 
   q("UPDATE users SET status = 'active' WHERE id_number = ?", [$user['id_number']]);
   log_event('ACCOUNT_VERIFIED', $user['username'], $user['id_number']);
   session_regenerate_id(true);

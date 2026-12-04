@@ -27,6 +27,8 @@ if ($errors) fail_back('register', $errors);
 
 $ext = $p['ext'] === 'Other' ? $p['extother'] : ($p['ext'] === '' ? null : $p['ext']);   // "Other": save exactly what was typed
 $hash = hash_secret($p['password']);
+// The form no longer asks for "Student ID Valid Until", but users.valid_until is NOT NULL, so set it here (1 year from sign-up).
+$validUntil = date('Y-m-d', strtotime('+1 year'));
 $pdo = db();
 $pdo->beginTransaction();
 try {
@@ -36,7 +38,7 @@ try {
     $p['idnum'], $p['first'], $p['middle'] === '' ? null : $p['middle'], $p['family'], $ext, $p['birth'],
     $p['street'], $p['barangay'], $p['city'], $p['province'], $p['country'], $p['zip'],
     strtolower($p['email']), $p['username'], $hash, encrypt_field($p['mobile']),
-    $p['school'], $p['year'], $p['validuntil'], 'user', 'pending', now(), now(),
+    $p['school'], $p['year'], $validUntil, 'user', 'pending', now(), now(),
   ]);
   foreach ([1, 2, 3] as $i) {
     q('INSERT INTO security_answers (id_number, slot, question_no, answer_hash) VALUES (?,?,?,?)',
@@ -46,9 +48,9 @@ try {
   $pdo->commit();
 } catch (PDOException $ex) {
   $pdo->rollBack();
+  error_log('REGISTER DB error: ' . $ex->getMessage());   // log the real cause BEFORE the generic message
   if ($ex->getCode() === '23000') fail_back('register', ['form' => 'This ID Number, email or username is already registered.']);
   throw $ex;
-    error_log('REGISTER integrity error: ' . $ex->getMessage());
 }
 
 log_event('REGISTERED', $p['username'], $p['idnum']);
