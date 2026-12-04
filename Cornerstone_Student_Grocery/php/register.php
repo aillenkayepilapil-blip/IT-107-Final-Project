@@ -48,6 +48,7 @@ try {
   $pdo->rollBack();
   if ($ex->getCode() === '23000') fail_back('register', ['form' => 'This ID Number, email or username is already registered.']);
   throw $ex;
+    error_log('REGISTER integrity error: ' . $ex->getMessage());
 }
 
 log_event('REGISTERED', $p['username'], $p['idnum']);

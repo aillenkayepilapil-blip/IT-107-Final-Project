@@ -1,3 +1,4 @@
+let nameCheck = 0;   // counts username checks, so a slow reply for an older name is ignored
 function ageOf(v) {
   const b = new Date(v), t = new Date();
   if (isNaN(b)) return -1;
@@ -31,7 +32,11 @@ const rules = {
   year: (v) => YEARS.includes(v) ? "" : "Please select a valid year level.",
   mobile: (v) => /^09\d{9}$/.test(v) ? "" : "Mobile number must be 11 digits and start with 09.",
   email: (v) => !v ? "Email is required." : v.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "Please enter a valid email address." : "",
-  username: usernameError,
+  username: (v) => {                         // an invalid name never shows "available": clear the note and drop pending replies
+    const m = usernameError(v), n = byId("username-note");
+    if (m && (n.textContent || n.className !== "note")) { n.textContent = ""; n.className = "note"; nameCheck++; }   // only write when something changed, or steps.js's watcher would loop
+    return m;
+  },
   password: passwordError,
   confirm: (v) => v === byId("password").value ? "" : "Passwords do not match.",
   qa1: answer, qa2: answer, qa3: answer,
@@ -54,7 +59,6 @@ byId("birth").addEventListener("change", (e) => {
 applyFlash();    // errors and old values sent back by the server
 
 // Live username check: php/check_username (a username counts as free only if the server says so)
-let nameCheck = 0;   // lets us ignore a slow reply for a name that was already replaced
 byId("username").addEventListener("input", async (e) => {
   const note = byId("username-note"), id = ++nameCheck;
   if (usernameError(e.target.value)) { note.textContent = ""; note.className = "note"; return; }
@@ -77,5 +81,10 @@ byId("reg-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const first = document.querySelector(".invalid");
     if (first) first.focus();
+    return;
   }
+  if (byId("reg-form").dataset.sent) { e.preventDefault(); return; }   // a second click must not send the form again
+  byId("reg-form").dataset.sent = "1";
+  const b = byId("reg-submit"); b.disabled = true; b.textContent = "Registering...";
 });
+window.addEventListener("pageshow", (ev) => { if (ev.persisted) location.reload(); });   // Back button: start from a clean form

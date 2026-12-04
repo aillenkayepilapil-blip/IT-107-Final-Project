@@ -130,3 +130,4 @@ body[data-auth="out"] .nav-row #prev{flex:0 0 auto;width:auto}
   .cs-footer__main{grid-template-columns:1fr}
   .cs-btn{width:100%;justify-content:center}
 }
+body[data-auth="out"] .pop-form .field:has(#username.invalid) #username-note{visibility:hidden}
