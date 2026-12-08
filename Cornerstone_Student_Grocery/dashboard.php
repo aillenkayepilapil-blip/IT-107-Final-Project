@@ -13,6 +13,9 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
 log_event('ADMIN_VIEWED_DASHBOARD', null, (string) $_SESSION['uid']);      // watching the logs is itself logged
 page_start('Security dashboard', 'dashboard', 'wide');
 ?>
+<link rel="stylesheet" href="css/admin-dashboard.css">
+<?php
+?>
 <div class="dash-head">
   <h1>Security dashboard</h1>
   <p id="dash-msg" class="hint">Loading…</p>
@@ -44,4 +47,4 @@ page_start('Security dashboard', 'dashboard', 'wide');
     <p class="hint" id="refreshed"></p>
   </section>
 </div>
-<?php page_end(['dashboard']); ?>
+<?php page_end(['dashboard', 'dashboard-timer']); ?>

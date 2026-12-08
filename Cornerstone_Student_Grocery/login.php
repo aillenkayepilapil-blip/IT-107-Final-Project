@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/php/inc/layout.php';
-if (logged_in()) go('account');
+if (logged_in()) go(session_is_admin() ? 'dashboard' : 'account');
 page_start('Log-in', 'login');
 $u = null;
 modal_start('left');
